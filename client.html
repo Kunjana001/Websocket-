@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+
+<h2>WebSocket Test</h2>
+
+<input id="msg" placeholder="Enter message">
+<button onclick="sendMessage()">Send</button>
+
+<div id="log"></div>
+
+<script>
+
+const socket = new WebSocket("ws://localhost:8080");
+
+socket.onopen = () => {
+    addLog("Connected");
+};
+
+socket.onmessage = (event) => {
+    addLog("Received: " + event.data);
+};
+
+socket.onclose = () => {
+    addLog("Disconnected");
+};
+
+function sendMessage() {
+
+    const text =
+        document.getElementById("msg").value;
+
+    socket.send(text);
+}
+
+function addLog(text) {
+
+    document.getElementById("log").innerHTML +=
+        "<p>" + text + "</p>";
+}
+
+</script>
+
+</body>
+</html>
